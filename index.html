@@ -1691,7 +1691,10 @@
     if(b&&e.target===b)return;
     playSong();
   },true);
-  document.addEventListener('click',function(){playVids();},true);
+  document.addEventListener('click',function(e){playVids();if(!(b&&e.target===b))playSong();},true);
+  document.addEventListener('touchend',function(e){if(!(b&&e.target===b))playSong();},true);
+  var kb=document.querySelector('.knocker-btn');
+  if(kb){kb.addEventListener('click',function(){playSong();playVids();});}
   if(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();
     if(a.paused){userPaused=false;playSong();}else{userPaused=true;a.pause();b.textContent='♪';}});}
   setInterval(function(){vids.forEach(function(v){if(v&&v.paused&&!document.hidden)playVids();});},3000);
