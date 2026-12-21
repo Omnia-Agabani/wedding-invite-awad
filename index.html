@@ -1672,7 +1672,7 @@
     })();
   </script>
 
-<audio id="bg-song" src="song.mp3" loop preload="auto"></audio>
+<audio id="bg-song" src="song.mp3" loop preload="auto" autoplay></audio>
 <button id="song-toggle" type="button" aria-label="تشغيل أو إيقاف الأغنية" style="position:fixed;bottom:84px;inset-inline-end:16px;z-index:9999;width:48px;height:48px;border-radius:50%;border:2px solid #c9a24b;background:rgba(250,246,238,.92);color:#8a6d2f;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)">♪</button>
 
 <style>
@@ -1685,7 +1685,7 @@
   function playVids(){vids.forEach(function(v){if(v){v.muted=true;v.loop=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}});}
   var a=document.getElementById('bg-song'),b=document.getElementById('song-toggle'),userPaused=false;
   function playSong(){if(!a||userPaused)return;a.volume=0.85;var pr=a.play();if(pr&&pr.then)pr.then(function(){if(b)b.textContent='❚❚';}).catch(function(){});}
-  playVids();
+  playVids(); playSong();
   document.addEventListener('pointerdown',function(e){
     playVids();
     if(b&&e.target===b)return;
