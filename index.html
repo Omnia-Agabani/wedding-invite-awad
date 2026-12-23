@@ -1020,7 +1020,7 @@
           </div>
           <div class="submit-row">
             <button class="btn btn-gold" id="wishes-submit" type="submit">إرسال التهنئة</button>
-            <p class="form-note">أول تهنئة في دفترنا ستكون منكم بإذن الله.</p>
+            <p class="form-note">دفترنا مفتوح لتهانيكم ودعواتكم.</p>
             <div class="status" id="wishes-status" role="status" aria-live="polite"></div>
             <button class="btn btn-outline edit-again" id="wishes-again" type="button">كتابة تهنئة أخرى</button>
           </div>
@@ -1596,10 +1596,10 @@
         postForm(
           "https://docs.google.com/forms/d/e/1FAIpQLSdjC_VE-ZnYiYp1CJa5nmRqjBcYIjRfEvTTOiuWXqEFrxTEnA/formResponse",
           {
-            "entry.475762423": name,
-            "entry.773487303": song,
-            "entry.506207469": artist,
-            "entry.970807070": songLink
+            "entry.64312764": name,
+            "entry.630269848": song,
+            "entry.949174145": artist,
+            "entry.1908829750": songLink
           }
         ).then(function () {
           showStatus(songStatus, "success", "وصلنا اختياركم 🎵 نسمعها معًا في الحفلة بإذن الله، شكرًا من القلب.");
@@ -1644,8 +1644,8 @@
         postForm(
           "https://docs.google.com/forms/d/e/1FAIpQLSdnm1ozT0tHrMQ5o0J45dyR6BH316LEd9P5Y-fp-v9rmu2gXw/formResponse",
           {
-            "entry.892395700": name,
-            "entry.944567434": message
+            "entry.1998140870": name,
+            "entry.966228775": message
           }
         ).then(function () {
           showStatus(wishesStatus, "success", "وصلت تهنئتكم إلى دفترنا 💐 شكرًا من القلب، وبارك الله فيكم.");
