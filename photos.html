@@ -82,6 +82,11 @@
   #send:disabled{opacity:.45;box-shadow:none;cursor:default}
   #msg{text-align:center;margin-top:14px;line-height:1.9;font-weight:700;min-height:1.6em}
   #msg.err{color:#b03a3a}
+  .choices{margin-top:20px;background:var(--blush);border:1.5px solid #eccfc0;border-radius:16px;padding:16px}
+  .choices p{margin:0 0 12px;font-weight:800}
+  .choice{display:flex;align-items:center;gap:12px;font-weight:700;padding:10px 0;cursor:pointer}
+  .choice input{width:24px;height:24px;accent-color:var(--rose);flex:none}
+  .choice small{display:block;color:#97706f;font-weight:400;line-height:1.7}
   .privacy{text-align:center;color:#97706f;font-size:.92rem;line-height:1.9;margin-top:20px}
   .back{display:block;text-align:center;margin-top:8px;color:var(--rose);font-weight:700;text-decoration:none}
   .success{text-align:center;padding:14px 6px 4px;display:none}
@@ -124,6 +129,14 @@
 
     <div id="grid"></div>
 
+    <div class="choices">
+      <p>اختياركم لصوركم</p>
+      <label class="choice"><input type="checkbox" id="showPhotos">
+        <span>أسمح بعرض صوري للضيوف<small>لو ما اخترتوا، صوركم بتوصلنا إحنا بس وما بتتعرض.</small></span></label>
+      <label class="choice"><input type="checkbox" id="showName">
+        <span>اعرض اسمي مع الصور<small>لو ما اخترتوا، الصور بتتعرض من غير اسمكم.</small></span></label>
+    </div>
+
     <button id="send" disabled>ارفعوا الصور</button>
     <div id="msg" role="status"></div>
   </main>
@@ -135,7 +148,7 @@
     <button type="button" id="moreBtn">ارفعوا صور تانية</button>
   </section>
 
-  <p class="privacy">🔒 الصور بتوصل للعروسين بس، وما بتظهر لباقي الضيوف.</p>
+  <p class="privacy">🔒 الصور بتوصل للعروسين، وما بنعرضها للضيوف إلا لو سمحتوا فوق — وباسمكم أو من غيره حسب اختياركم.</p>
   <a class="back" href="./">رجوع للدعوة</a>
 
   <footer>حضوركم يسعدنا ويشرفنا</footer>
@@ -225,7 +238,9 @@ async function uploadOne(it, guest, batchId, idx){
 }
 
 async function uploadManifest(guest, batchId, paths){
-  const body = JSON.stringify({guest, uploaded_at:new Date().toISOString(), photos:paths}, null, 2);
+  const show_photos = document.getElementById("showPhotos").checked;
+  const show_name = document.getElementById("showName").checked;
+  const body = JSON.stringify({guest, show_photos, show_name, uploaded_at:new Date().toISOString(), photos:paths}, null, 2);
   await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${batchId}/_guest.json`, {
     method:"POST",
     headers:{
