@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شاركونا صوركم | عوض وأمنية</title>
+<meta name="description" content="ارفعوا صوركم من زفاف عوض وأمنية في ألبوم خاص بالعروسين">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#5b3a3a; --rose:#c96f7b; --rose-soft:#efa9b4; --gold:#d4af6a;
+    --cream:#fff6e8; --paper:#fffdf8; --blush:#fbe9e4;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{
+    margin:0; color:var(--ink); font-family:"Tajawal",system-ui,sans-serif;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, #f9cdd2 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, #f7e6cf 0%, transparent 55%),
+      linear-gradient(180deg,#fdf6ec 0%,#fff6e8 45%,#fbe9e4 100%);
+    min-height:100dvh;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+  .demo{
+    display:none;background:#5b3a3a;color:#fff6e8;text-align:center;
+    padding:9px 14px;border-radius:14px;font-size:.92rem;margin-bottom:18px;line-height:1.7;
+  }
+  .demo.on{display:block}
+  header{text-align:center;margin:6px 0 22px}
+  .monogram{
+    font-family:"Aref Ruqaa",serif;font-size:2rem;color:var(--rose);line-height:1;
+  }
+  h1{
+    font-family:"Amiri",serif;font-weight:700;font-size:clamp(2rem,8vw,2.7rem);
+    margin:8px 0 2px;color:var(--ink);
+  }
+  .names{font-family:"Amiri",serif;font-size:1.25rem;color:var(--rose)}
+  .rule{display:flex;align-items:center;gap:12px;margin:16px auto 0;max-width:300px}
+  .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .rule span{color:var(--gold);font-size:.85rem}
+  .lead{text-align:center;font-size:1.06rem;line-height:1.9;margin:14px 6px 0}
+  .card{
+    background:rgba(255,253,248,.92);border:1px solid #f0dcc8;border-radius:24px;
+    padding:22px 18px;box-shadow:0 14px 38px rgba(201,111,123,.14);margin-top:22px;
+  }
+  label{display:block;font-weight:700;margin-bottom:8px}
+  input[type=text]{
+    width:100%;padding:14px 16px;border:1.5px solid #eccfc0;border-radius:14px;
+    font:inherit;font-size:1.05rem;background:#fff;color:var(--ink);outline:none;
+  }
+  input[type=text]:focus{border-color:var(--rose)}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .pick button{
+    font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;border-radius:16px;
+    padding:18px 8px;line-height:1.6;transition:transform .12s ease;
+  }
+  .pick button:active{transform:scale(.97)}
+  .btn-camera{background:linear-gradient(135deg,var(--rose),#b85668);color:#fff;border:none;box-shadow:0 8px 20px rgba(201,111,123,.35)}
+  .btn-gallery{background:var(--blush);color:var(--ink);border:1.5px solid #eccfc0}
+  .pick .ico{display:block;font-size:1.7rem;line-height:1.2}
+  .hint{text-align:center;color:#97706f;font-size:.92rem;margin:12px 0 0;line-height:1.8}
+  #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  #grid:empty{display:none}
+  .thumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--blush)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .x{
+    position:absolute;top:6px;inset-inline-start:6px;width:30px;height:30px;border:none;
+    border-radius:50%;background:rgba(91,58,58,.75);color:#fff;font-size:1rem;cursor:pointer;line-height:1;
+  }
+  .thumb .st{
+    position:absolute;inset-inline:0;bottom:0;padding:5px 4px;text-align:center;
+    font-size:.78rem;font-weight:700;color:#fff;background:rgba(91,58,58,.65);
+  }
+  .thumb.done .st{background:rgba(90,140,90,.85)}
+  .thumb.fail .st{background:rgba(180,60,60,.9)}
+  #send{
+    width:100%;margin-top:20px;padding:16px;border:none;border-radius:16px;cursor:pointer;
+    font:inherit;font-weight:800;font-size:1.15rem;color:#fff;
+    background:linear-gradient(135deg,var(--gold),#bd9448);box-shadow:0 8px 20px rgba(212,175,106,.4);
+  }
+  #send:disabled{opacity:.45;box-shadow:none;cursor:default}
+  #msg{text-align:center;margin-top:14px;line-height:1.9;font-weight:700;min-height:1.6em}
+  #msg.err{color:#b03a3a}
+  .privacy{text-align:center;color:#97706f;font-size:.92rem;line-height:1.9;margin-top:20px}
+  .back{display:block;text-align:center;margin-top:8px;color:var(--rose);font-weight:700;text-decoration:none}
+  .success{text-align:center;padding:14px 6px 4px;display:none}
+  .success.on{display:block}
+  .success .big{font-size:3rem;line-height:1.2}
+  .success h2{font-family:"Amiri",serif;font-size:1.9rem;margin:6px 0}
+  .success p{line-height:1.9;margin:0 0 16px}
+  .success button{
+    font:inherit;font-weight:800;cursor:pointer;border-radius:14px;padding:13px 22px;
+    background:var(--blush);border:1.5px solid #eccfc0;color:var(--ink);
+  }
+  footer{text-align:center;margin-top:30px;color:#b08a84;font-family:"Amiri",serif;font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo" id="demo">نسخة تجريبية للمعاينة — الصور ما بتترفع فعلياً لسه</div>
+
+  <header>
+    <div class="monogram">ع &nbsp;♥&nbsp; أ</div>
+    <h1>شاركونا صوركم</h1>
+    <div class="names">عوض &amp; أمنية</div>
+    <div class="rule"><span>✦</span></div>
+    <p class="lead">كل صورة بتصوّروها الليلة ذكرى غالية عندنا.<br>
+    ارفعوها هنا، وحتتجمع كلها في ألبومنا الخاص 🤍</p>
+  </header>
+
+  <main class="card" id="formCard">
+    <label for="guestName">اسمكم الكريم</label>
+    <input type="text" id="guestName" placeholder="مثال: سارة محمد" autocomplete="name" maxlength="60">
+
+    <div class="pick">
+      <button type="button" class="btn-camera" id="btnCamera"><span class="ico">📷</span>صوّروا دلوقتي</button>
+      <button type="button" class="btn-gallery" id="btnGallery"><span class="ico">🖼️</span>اختاروا من المعرض</button>
+    </div>
+    <p class="hint">ممكن تختاروا أكتر من صورة مرة واحدة</p>
+
+    <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="fileGallery" accept="image/*" multiple hidden>
+
+    <div id="grid"></div>
+
+    <button id="send" disabled>ارفعوا الصور</button>
+    <div id="msg" role="status"></div>
+  </main>
+
+  <section class="card success" id="successCard">
+    <div class="big">🤍</div>
+    <h2>وصلتنا صوركم، شكراً!</h2>
+    <p id="successText">ذكرياتكم بقت جزء من ليلتنا.</p>
+    <button type="button" id="moreBtn">ارفعوا صور تانية</button>
+  </section>
+
+  <p class="privacy">🔒 الصور بتوصل للعروسين بس، وما بتظهر لباقي الضيوف.</p>
+  <a class="back" href="./">رجوع للدعوة</a>
+
+  <footer>حضوركم يسعدنا ويشرفنا</footer>
+</div>
+
+<script>
+/* ===== إعدادات التخزين (تتعبّى عند التفعيل) ===== */
+const SUPABASE_URL = "https://dchjzcxpowjqsnclbedn.supabase.co";       // مثال: https://xxxx.supabase.co
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjaGp6Y3hwb3dqcXNuY2xiZWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTk1NTAsImV4cCI6MjExMzc5NTU1MH0.zviDukSyYA-VXKWsjpgYrjD4vO_bgveifh-qUhAEeDk";  // مفتاح anon العام (الرفع فقط بسياسة insert)
+const BUCKET = "guest-photos";
+const MAX_EDGE = 2048;         // تصغير الصورة قبل الرفع لتوفير المساحة
+const JPEG_QUALITY = 0.85;
+const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
+
+const $ = id => document.getElementById(id);
+const grid = $("grid"), sendBtn = $("send"), msg = $("msg"), nameInput = $("guestName");
+let items = []; // {file, url, state: wait|up|done|fail}
+
+if (DEMO) $("demo").classList.add("on");
+nameInput.value = localStorage.getItem("guestName") || "";
+
+$("btnCamera").onclick = () => $("fileCamera").click();
+$("btnGallery").onclick = () => $("fileGallery").click();
+$("fileCamera").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
+$("fileGallery").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
+nameInput.oninput = refresh;
+
+function addFiles(fileList){
+  for (const f of fileList){
+    if (!f.type.startsWith("image/")) continue;
+    items.push({file:f, url:URL.createObjectURL(f), state:"wait"});
+  }
+  render();
+}
+
+function render(){
+  grid.innerHTML = "";
+  items.forEach((it,i)=>{
+    const d = document.createElement("div");
+    d.className = "thumb" + (it.state==="done" ? " done" : it.state==="fail" ? " fail" : "");
+    const st = {wait:"", up:"جاري الرفع…", done:"وصلت ✓", fail:"ما وصلت — حاولوا تاني"}[it.state];
+    d.innerHTML = `<img src="${it.url}" alt="">
+      ${it.state==="wait"||it.state==="fail" ? `<button class="x" aria-label="حذف">✕</button>` : ""}
+      ${st ? `<div class="st">${st}</div>` : ""}`;
+    const x = d.querySelector(".x");
+    if (x) x.onclick = () => { URL.revokeObjectURL(it.url); items.splice(i,1); render(); };
+    grid.appendChild(d);
+  });
+  refresh();
+}
+
+function refresh(){
+  const pending = items.filter(i=>i.state==="wait"||i.state==="fail").length;
+  sendBtn.disabled = !(nameInput.value.trim() && pending);
+  sendBtn.textContent = pending ? `ارفعوا ${pending} ${pending===1?"صورة":"صور"}` : "ارفعوا الصور";
+}
+
+async function compress(file){
+  try{
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_EDGE / Math.max(bmp.width, bmp.height));
+    if (scale === 1 && file.size < 900*1024) return file;
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width*scale); c.height = Math.round(bmp.height*scale);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const blob = await new Promise(r=>c.toBlob(r,"image/jpeg",JPEG_QUALITY));
+    return blob && blob.size < file.size ? blob : file;
+  }catch(e){ return file; }
+}
+
+async function uploadOne(it, guest, batchId, idx){
+  const blob = await compress(it.file);
+  const ext = blob.type === "image/png" ? "png" : "jpg";
+  const path = `${batchId}/${String(idx+1).padStart(3,"0")}.${ext}`;
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+    method:"POST",
+    headers:{
+      "apikey":SUPABASE_ANON_KEY,
+      "Authorization":`Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type":blob.type || "image/jpeg",
+      "x-upsert":"false"
+    },
+    body:blob
+  });
+  if (!res.ok) throw new Error("upload " + res.status);
+  return path;
+}
+
+async function uploadManifest(guest, batchId, paths){
+  const body = JSON.stringify({guest, uploaded_at:new Date().toISOString(), photos:paths}, null, 2);
+  await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${batchId}/_guest.json`, {
+    method:"POST",
+    headers:{
+      "apikey":SUPABASE_ANON_KEY,
+      "Authorization":`Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type":"application/json",
+      "x-upsert":"false"
+    },
+    body
+  }).catch(()=>{});
+}
+
+sendBtn.onclick = async () => {
+  const guest = nameInput.value.trim();
+  if (!guest){ msg.textContent = "اكتبوا اسمكم أولاً 🤍"; msg.className="err"; nameInput.focus(); return; }
+  localStorage.setItem("guestName", guest);
+  msg.className=""; msg.textContent="";
+  sendBtn.disabled = true;
+
+  const pending = items.filter(i=>i.state==="wait"||i.state==="fail");
+  const batchId = new Date().toISOString().slice(0,10) + "/" +
+    Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
+  const paths = [];
+  let done = 0;
+
+  for (let i=0;i<pending.length;i++){
+    const it = pending[i];
+    it.state = "up"; render();
+    try{
+      if (DEMO){
+        await new Promise(r=>setTimeout(r,700));
+        paths.push("demo/"+(i+1)+".jpg");
+      }else{
+        paths.push(await uploadOne(it, guest, batchId, i));
+      }
+      it.state = "done"; done++;
+    }catch(e){
+      it.state = "fail";
+    }
+    render();
+  }
+
+  if (!DEMO && paths.length) await uploadManifest(guest, batchId, paths);
+
+  if (done === pending.length){
+    $("formCard").style.display = "none";
+    $("successText").textContent = DEMO
+      ? "دي معاينة بس — في النسخة الحقيقية الصور حتوصل لألبوم العروسين طوالي."
+      : `شكراً يا ${guest}، ${done} ${done===1?"صورة وصلت":"صور وصلت"} لألبومنا 🤍`;
+    $("successCard").classList.add("on");
+    items = [];
+  }else{
+    msg.className = "err";
+    msg.textContent = done
+      ? `وصلت ${done} صورة، والباقي ما وصل. شيّكوا النت وحاولوا تاني.`
+      : "ما قدرنا نرفع الصور. شيّكوا النت وحاولوا تاني.";
+    refresh();
+  }
+};
+
+$("moreBtn").onclick = () => {
+  $("successCard").classList.remove("on");
+  $("formCard").style.display = "";
+  grid.innerHTML = ""; msg.textContent = ""; refresh();
+  window.scrollTo({top:0, behavior:"smooth"});
+};
+
+render();
+</script>
+</body>
+</html>
