@@ -9,96 +9,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#5b3a3a; --rose:#c96f7b; --rose-soft:#efa9b4; --gold:#d4af6a;
-    --cream:#fff6e8; --paper:#fffdf8; --blush:#fbe9e4;
+    --ivory:#fbf6ec; --paper:#fffdf8; --ink:#3d2b20; --muted:#7a6758;
+    --gold:#b4863b; --gold-dark:#8a6425; --gold-soft:#e7cf9f;
+    --rose:#c9838f; --rose-soft:#f6e3e2; --navy:#20385c;
+    --line:rgba(180,134,59,.28); --shadow:0 24px 60px rgba(91,62,28,.14);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{
     margin:0; color:var(--ink); font-family:"Tajawal",system-ui,sans-serif;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, #f9cdd2 0%, transparent 60%),
-      radial-gradient(ellipse 60% 40% at 100% 100%, #f7e6cf 0%, transparent 55%),
-      linear-gradient(180deg,#fdf6ec 0%,#fff6e8 45%,#fbe9e4 100%);
+      radial-gradient(circle at 12% 4%,rgba(231,207,159,.34),transparent 28rem),
+      radial-gradient(circle at 88% 22%,rgba(246,227,226,.75),transparent 30rem),
+      linear-gradient(180deg,#fffaf1 0%,var(--ivory) 38%,#f8efe1 100%);
     min-height:100dvh;
   }
-  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;
+    background-image:radial-gradient(rgba(180,134,59,.20) .7px,transparent .8px);background-size:26px 26px;
+    mask-image:linear-gradient(180deg,black,transparent 72%);}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 48px;position:relative;z-index:1}
   .demo{
-    display:none;background:#5b3a3a;color:#fff6e8;text-align:center;
+    display:none;background:var(--navy);color:var(--ivory);text-align:center;
     padding:9px 14px;border-radius:14px;font-size:.92rem;margin-bottom:18px;line-height:1.7;
   }
   .demo.on{display:block}
   header{text-align:center;margin:6px 0 22px}
   .monogram{
-    font-family:"Aref Ruqaa",serif;font-size:2rem;color:var(--rose);line-height:1;
+    font-family:"Aref Ruqaa",serif;font-size:2rem;color:var(--gold-dark);line-height:1;
   }
   h1{
-    font-family:"Amiri",serif;font-weight:700;font-size:clamp(2rem,8vw,2.7rem);
-    margin:8px 0 2px;color:var(--ink);
+    font-family:"Aref Ruqaa","Tajawal",serif;font-weight:700;font-size:clamp(2rem,8vw,2.7rem);
+    margin:8px 0 2px;color:#4a3421;line-height:1.45;
   }
-  .names{font-family:"Amiri",serif;font-size:1.25rem;color:var(--rose)}
+  .names{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--navy)}
   .rule{display:flex;align-items:center;gap:12px;margin:16px auto 0;max-width:300px}
   .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .rule span{color:var(--gold);font-size:.85rem}
   .lead{text-align:center;font-size:1.06rem;line-height:1.9;margin:14px 6px 0}
   .card{
-    background:rgba(255,253,248,.92);border:1px solid #f0dcc8;border-radius:24px;
-    padding:22px 18px;box-shadow:0 14px 38px rgba(201,111,123,.14);margin-top:22px;
+    background:rgba(255,253,248,.88);border:1px solid var(--line);border-radius:30px;
+    padding:22px 18px;box-shadow:var(--shadow);backdrop-filter:blur(10px);margin-top:22px;
   }
   label{display:block;font-weight:700;margin-bottom:8px}
   input[type=text]{
-    width:100%;padding:14px 16px;border:1.5px solid #eccfc0;border-radius:14px;
+    width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;
     font:inherit;font-size:1.05rem;background:#fff;color:var(--ink);outline:none;
   }
-  input[type=text]:focus{border-color:var(--rose)}
+  input[type=text]:focus{border-color:var(--gold)}
   .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
   .pick button{
     font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;border-radius:16px;
     padding:18px 8px;line-height:1.6;transition:transform .12s ease;
   }
   .pick button:active{transform:scale(.97)}
-  .btn-camera{background:linear-gradient(135deg,var(--rose),#b85668);color:#fff;border:none;box-shadow:0 8px 20px rgba(201,111,123,.35)}
-  .btn-gallery{background:var(--blush);color:var(--ink);border:1.5px solid #eccfc0}
+  .btn-camera{background:linear-gradient(135deg,#2b4a77,var(--navy));color:#fff;border:none;box-shadow:0 14px 30px rgba(32,56,92,.24)}
+  .btn-gallery{background:rgba(255,255,255,.72);color:var(--gold-dark);border:1.5px solid rgba(180,134,59,.45)}
   .pick .ico{display:block;font-size:1.7rem;line-height:1.2}
-  .hint{text-align:center;color:#97706f;font-size:.92rem;margin:12px 0 0;line-height:1.8}
+  .hint{text-align:center;color:var(--muted);font-size:.92rem;margin:12px 0 0;line-height:1.8}
   #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
   #grid:empty{display:none}
-  .thumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--blush)}
+  .thumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--rose-soft)}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb .x{
     position:absolute;top:6px;inset-inline-start:6px;min-height:34px;padding:6px 12px;border:none;
-    border-radius:999px;background:rgba(91,58,58,.82);color:#fff;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer;line-height:1;
+    border-radius:999px;background:rgba(61,43,32,.82);color:#fff;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer;line-height:1;
   }
   .thumb .st{
     position:absolute;inset-inline:0;bottom:0;padding:5px 4px;text-align:center;
-    font-size:.78rem;font-weight:700;color:#fff;background:rgba(91,58,58,.65);
+    font-size:.78rem;font-weight:700;color:#fff;background:rgba(61,43,32,.65);
   }
   .thumb.done .st{background:rgba(90,140,90,.85)}
   .thumb.fail .st{background:rgba(180,60,60,.9)}
   #send{
     width:100%;margin-top:20px;padding:16px;border:none;border-radius:16px;cursor:pointer;
     font:inherit;font-weight:800;font-size:1.15rem;color:#fff;
-    background:linear-gradient(135deg,var(--gold),#bd9448);box-shadow:0 8px 20px rgba(212,175,106,.4);
+    background:linear-gradient(135deg,#c79a4b,#9a722d);box-shadow:0 14px 30px rgba(154,114,45,.28);
   }
   #send:disabled{opacity:.45;box-shadow:none;cursor:default}
   #msg{text-align:center;margin-top:14px;line-height:1.9;font-weight:700;min-height:1.6em}
   #msg.err{color:#b03a3a}
-  .choices{margin-top:20px;background:var(--blush);border:1.5px solid #eccfc0;border-radius:16px;padding:16px}
+  .choices{margin-top:20px;background:var(--rose-soft);border:1.5px solid var(--line);border-radius:16px;padding:16px}
   .choices p{margin:0 0 12px;font-weight:800}
   .choice{display:flex;align-items:center;gap:12px;font-weight:700;padding:10px 0;cursor:pointer}
-  .choice input{width:24px;height:24px;accent-color:var(--rose);flex:none}
-  .choice small{display:block;color:#97706f;font-weight:400;line-height:1.7}
-  .privacy{text-align:center;color:#97706f;font-size:.92rem;line-height:1.9;margin-top:20px}
-  .back{display:block;text-align:center;margin-top:8px;color:var(--rose);font-weight:700;text-decoration:none}
+  .choice input{width:24px;height:24px;accent-color:var(--gold);flex:none}
+  .choice small{display:block;color:var(--muted);font-weight:400;line-height:1.7}
+  .privacy{text-align:center;color:var(--muted);font-size:.92rem;line-height:1.9;margin-top:20px}
+  .back{display:block;text-align:center;margin-top:8px;color:var(--gold-dark);font-weight:700;text-decoration:none}
   .success{text-align:center;padding:14px 6px 4px;display:none}
   .success.on{display:block}
   .success .big{font-size:3rem;line-height:1.2}
-  .success h2{font-family:"Amiri",serif;font-size:1.9rem;margin:6px 0}
+  .success h2{font-family:"Aref Ruqaa",serif;color:#4a3421;font-size:1.9rem;margin:6px 0}
   .success p{line-height:1.9;margin:0 0 16px}
   .success button{
     font:inherit;font-weight:800;cursor:pointer;border-radius:14px;padding:13px 22px;
-    background:var(--blush);border:1.5px solid #eccfc0;color:var(--ink);
+    background:rgba(255,255,255,.72);border:1.5px solid rgba(180,134,59,.45);color:var(--gold-dark);
   }
-  footer{text-align:center;margin-top:30px;color:#b08a84;font-family:"Amiri",serif;font-size:1.05rem}
+  footer{text-align:center;margin-top:30px;color:var(--muted);font-family:"Aref Ruqaa",serif;font-size:1.05rem}
 </style>
 </head>
 <body>
