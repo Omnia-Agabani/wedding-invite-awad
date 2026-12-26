@@ -104,9 +104,35 @@
     background:rgba(255,255,255,.72);border:1.5px solid rgba(180,134,59,.45);color:var(--gold-dark);
   }
   footer{text-align:center;margin-top:30px;color:var(--muted);font-family:"Aref Ruqaa",serif;font-size:1.05rem}
+
+  .bg-photos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg-photos figure{position:absolute;margin:0;background:#fff;padding:6px 6px 18px;border-radius:6px;
+    box-shadow:0 10px 28px rgba(91,62,28,.22);opacity:.6}
+  .bg-photos img{display:block;width:104px;height:140px;object-fit:cover;border-radius:3px}
+  .bg-photos .p1{top:4%;inset-inline-start:2%;transform:rotate(-8deg)}
+  .bg-photos .p2{top:34%;inset-inline-start:-2%;transform:rotate(6deg)}
+  .bg-photos .p3{bottom:5%;inset-inline-start:3%;transform:rotate(-5deg)}
+  .bg-photos .p4{top:6%;inset-inline-end:2%;transform:rotate(7deg)}
+  .bg-photos .p5{top:38%;inset-inline-end:-2%;transform:rotate(-6deg)}
+  .bg-photos .p6{bottom:4%;inset-inline-end:3%;transform:rotate(5deg)}
+  .bg-photos .p6 img{width:150px;height:92px}
+  @media (max-width:640px){
+    .bg-photos figure{opacity:.34;padding:4px 4px 12px}
+    .bg-photos img{width:72px;height:98px}
+    .bg-photos .p6 img{width:104px;height:64px}
+    .bg-photos .p2,.bg-photos .p5{display:none}
+  }
 </style>
 </head>
 <body>
+<div class="bg-photos" aria-hidden="true">
+  <figure class="p1"><img src="bg-1.webp" alt=""></figure>
+  <figure class="p2"><img src="bg-2.webp" alt=""></figure>
+  <figure class="p3"><img src="bg-3.webp" alt=""></figure>
+  <figure class="p4"><img src="bg-4.webp" alt=""></figure>
+  <figure class="p5"><img src="bg-1.webp" alt=""></figure>
+  <figure class="p6"><img src="bg-5.webp" alt=""></figure>
+</div>
 <div class="wrap">
   <div class="demo" id="demo">نسخة تجريبية للمعاينة — الصور ما بتترفع فعلياً لسه</div>
 
