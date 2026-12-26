@@ -258,6 +258,9 @@ async function uploadOne(it, guest, batchId, idx){
     const fd = new FormData();
     fd.append("file", blob, "photo.jpg");
     fd.append("upload_preset", CLOUDINARY_PRESET);
+    // اسم الصورة: اسم الضيف ورقمها، مع رمز قصير عشان ما تتصادم الأسماء
+    const safeGuest = guest.replace(/[\\/:*?"<>|]/g, " ").trim().replace(/\s+/g, "-");
+    fd.append("public_id", `guest-photos/${safeGuest}-${idx+1}-${batchId.split("/")[1].slice(-4)}`);
     const r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {method:"POST", body:fd});
     if (!r.ok) throw new Error("cloudinary " + r.status);
     const j = await r.json();
