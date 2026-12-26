@@ -175,7 +175,6 @@ const grid = $("grid"), sendBtn = $("send"), msg = $("msg"), nameInput = $("gues
 let items = []; // {file, url, state: wait|up|done|fail}
 
 if (DEMO) $("demo").classList.add("on");
-nameInput.value = localStorage.getItem("guestName") || "";
 
 $("btnCamera").onclick = () => $("fileCamera").click();
 $("btnGallery").onclick = () => $("fileGallery").click();
@@ -274,7 +273,6 @@ async function uploadManifest(guest, batchId, paths){
 sendBtn.onclick = async () => {
   const guest = nameInput.value.trim();
   if (!guest){ msg.textContent = "اكتبوا اسمكم أولاً 🤍"; msg.className="err"; nameInput.focus(); return; }
-  localStorage.setItem("guestName", guest);
   msg.className=""; msg.textContent="";
   sendBtn.disabled = true;
 
