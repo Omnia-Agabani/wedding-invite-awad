@@ -119,8 +119,8 @@
     <input type="text" id="guestName" placeholder="مثال: سارة محمد" autocomplete="name" maxlength="60">
 
     <div class="pick">
-      <button type="button" class="btn-camera" id="btnCamera"><span class="ico">📷</span>صوّروا دلوقتي</button>
-      <button type="button" class="btn-gallery" id="btnGallery"><span class="ico">🖼️</span>اختاروا من المعرض</button>
+      <button type="button" class="btn-camera" id="btnCamera"><span class="ico">📷</span>صوّرو طوالي</button>
+      <button type="button" class="btn-gallery" id="btnGallery"><span class="ico">🖼️</span>صور من الاستديو</button>
     </div>
     <p class="hint">ممكن تختاروا أكتر من صورة مرة واحدة</p>
 
@@ -291,6 +291,7 @@ sendBtn.onclick = async () => {
       ? "دي معاينة بس — في النسخة الحقيقية الصور حتوصل لألبوم العروسين طوالي."
       : `شكراً يا ${guest}، ${done} ${done===1?"صورة وصلت":"صور وصلت"} لألبومنا 🤍`;
     $("successCard").classList.add("on");
+    $("successCard").scrollIntoView({behavior:"smooth", block:"center"});
     items = [];
   }else{
     msg.className = "err";
