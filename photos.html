@@ -159,6 +159,8 @@
 const SUPABASE_URL = "https://dchjzcxpowjqsnclbedn.supabase.co";       // مثال: https://xxxx.supabase.co
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjaGp6Y3hwb3dqcXNuY2xiZWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTk1NTAsImV4cCI6MjExMzc5NTU1MH0.zviDukSyYA-VXKWsjpgYrjD4vO_bgveifh-qUhAEeDk";  // مفتاح anon العام (الرفع فقط بسياسة insert)
 const BUCKET = "guest-photos";
+const CLOUDINARY_CLOUD = "kw6xedpx";           // مخزن الصور الأكبر (مجاني)
+const CLOUDINARY_PRESET = "awad_omnia_guest_photos";
 const MAX_EDGE = 2048;         // تصغير الصورة قبل الرفع لتوفير المساحة
 const JPEG_QUALITY = 0.85;
 const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
@@ -221,6 +223,17 @@ async function compress(file){
 
 async function uploadOne(it, guest, batchId, idx){
   const blob = await compress(it.file);
+  // المخزن الأكبر أولاً، ولو فشل نرجع للمخزن الاحتياطي
+  try{
+    const fd = new FormData();
+    fd.append("file", blob, "photo.jpg");
+    fd.append("upload_preset", CLOUDINARY_PRESET);
+    const r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {method:"POST", body:fd});
+    if (!r.ok) throw new Error("cloudinary " + r.status);
+    const j = await r.json();
+    if (!j.public_id) throw new Error("cloudinary no id");
+    return "cloudinary:" + j.public_id;
+  }catch(e){ /* نكمل للاحتياطي */ }
   const ext = blob.type === "image/png" ? "png" : "jpg";
   const path = `${batchId}/${String(idx+1).padStart(3,"0")}.${ext}`;
   const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
