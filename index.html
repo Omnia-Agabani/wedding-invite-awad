@@ -646,7 +646,7 @@
       .wave-video{display:none!important}
     }
   </style>
-<script>try{var __l=localStorage.getItem("awad-omnia-lang");if(__l==="en"||__l==="tr"){document.documentElement.lang=__l;document.documentElement.dir="ltr";}}catch(e){}</script>
+<script>try{var __q=new URLSearchParams(location.search).get("lang");if(__q==="en"||__q==="ar"||__q==="tr"){localStorage.setItem("awad-omnia-lang",__q);}var __l=localStorage.getItem("awad-omnia-lang");if(__l==="en"||__l==="tr"){document.documentElement.lang=__l;document.documentElement.dir="ltr";}else if(__l==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
 
 <style id="i18n-style">
   #lang-toggle{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:10000;
