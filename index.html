@@ -646,7 +646,7 @@
       .wave-video{display:none!important}
     }
   </style>
-<script>try{var __l=localStorage.getItem("awad-omnia-lang");if(__l==="en"||__l==="tr"){document.documentElement.lang=__l;document.documentElement.dir="ltr";}}catch(e){}</script>
+<script>try{var __q=new URLSearchParams(location.search).get("lang");var __l=(__q==="ar"||__q==="en"||__q==="tr")?__q:localStorage.getItem("awad-omnia-lang");if(__l==="en"||__l==="tr"){document.documentElement.lang=__l;document.documentElement.dir="ltr";}}catch(e){}</script>
 
 <style id="i18n-style">
   #lang-toggle{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:10000;
@@ -1747,7 +1747,7 @@
   var REV_TR = {}; Object.keys(DICT_TR).forEach(function (k) { if (!(DICT_TR[k] in REV_TR)) REV_TR[DICT_TR[k]] = k; });
   var ATTRS = ["placeholder", "aria-label", "title", "alt", "content"];
   var lang = "ar";
-  try { var _saved = localStorage.getItem("awad-omnia-lang"); if (_saved === "en" || _saved === "tr") lang = _saved; } catch (e) {}
+  try { var _q = new URLSearchParams(location.search).get("lang"); var _saved = localStorage.getItem("awad-omnia-lang"); if (_q === "ar" || _q === "en" || _q === "tr") lang = _q; else if (_saved === "ar" || _saved === "en" || _saved === "tr") lang = _saved; } catch (e) {}
   window.__weddingLang = lang;
 
   function norm(s) { return s.trim().replace(/\s+/g, " "); }
