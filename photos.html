@@ -123,8 +123,30 @@
     .bg-photos .p2,.bg-photos .p5{display:none}
   }
 </style>
+<script>try{var __l=localStorage.getItem("awad-omnia-lang");if(__l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+
+<style id="i18n-style">
+  #lang-toggle{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:10000;
+    font:inherit;font-weight:800;font-size:.92rem;line-height:1;cursor:pointer;
+    padding:10px 16px;border-radius:999px;border:1.5px solid rgba(180,134,59,.65);
+    background:rgba(255,253,248,.94);color:#8a6425;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+  #lang-toggle:active{transform:scale(.96)}
+  html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] .gate-title,
+  html[lang="en"] .knock-label,html[lang="en"] .welcome-text,html[lang="en"] .col-family,
+  html[lang="en"] .col-name,html[lang="en"] .scene-label,html[lang="en"] .date-line strong,
+  html[lang="en"] .names,html[lang="en"] .monogram,html[lang="en"] footer{
+    font-family:Georgia,"Times New Roman",serif}
+  html[lang="en"] .basmala{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.05rem}
+  html[lang="en"] .col-name{font-size:clamp(1rem,3.8vw,1.6rem);line-height:1.35}
+  html[lang="en"] .col-family{font-size:clamp(1.05rem,4vw,1.7rem)}
+  html[lang="en"] .dow{font-size:.78rem}
+  html[lang="en"] .count-label{direction:ltr}
+  html[lang="en"] body{line-height:1.65}
+</style>
 </head>
 <body>
+<button id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+
 <div class="bg-photos" aria-hidden="true">
   <figure class="p1"><img src="bg-1.webp?v=2" alt=""></figure>
   <figure class="p2"><img src="bg-2.webp?v=2" alt=""></figure>
@@ -355,6 +377,122 @@ $("moreBtn").onclick = () => {
 };
 
 render();
+</script>
+
+<script id="i18n-script">
+(function () {
+  var DICT = {"شاركونا صوركم | عوض وأمنية": "Share Your Photos | Awad & Omnia", "ارفعوا صوركم من زفاف عوض وأمنية في ألبوم خاص بالعروسين": "Upload your photos from Awad & Omnia's wedding to the couple's private album", "نسخة تجريبية للمعاينة — الصور ما بتترفع فعلياً لسه": "Preview version — photos aren't actually uploaded yet", "ع ♥ أ": "A ♥ O", "شاركونا صوركم": "Share Your Photos", "عوض & أمنية": "Awad & Omnia", "كل صورة بتصوّروها الليلة ذكرى غالية عندنا.": "Every photo you take tonight is a precious memory to us.", "ارفعوها هنا، وحتتجمع كلها في ألبومنا الخاص 🤍": "Upload them here, and they'll all come together in our own album 🤍", "اسمكم الكريم": "Your name", "مثال: سارة محمد": "e.g. Sara Mohamed", "صوّرو طوالي": "Take a photo", "صور من الاستديو": "Photos from gallery", "ممكن تختاروا أكتر من صورة مرة واحدة": "You can choose more than one photo at a time", "اختياركم لصوركم": "Your photo preferences", "أسمح بعرض صوري للضيوف": "I allow my photos to be shown to guests", "لو ما اخترتوا، صوركم بتوصلنا إحنا بس وما بتتعرض.": "If you don't tick this, your photos come to us only and won't be shown.", "اعرض اسمي مع الصور": "Show my name with my photos", "لو ما اخترتوا، الصور بتتعرض من غير اسمكم.": "If you don't tick this, your photos will be shown without your name.", "ارفعوا الصور": "Upload photos", "شكراً لمشاركتنا اللحظة 🤍": "Thank you for sharing the moment 🤍", "ذكرياتكم بقت جزء من ليلتنا.": "Your memories are now part of our night.", "ارفعوا صور تانية": "Upload more photos", "🔒 الصور بتوصل للعروسين، وما بنعرضها للضيوف إلا لو سمحتوا فوق — وباسمكم أو من غيره حسب اختياركم.": "🔒 Your photos go to the couple, and we only show them to guests if you allow it above — with or without your name, as you choose.", "رجوع للدعوة": "Back to the invitation", "حضوركم يسعدنا ويشرفنا": "Your presence is our joy and honour", "جاري الرفع…": "Uploading…", "وصلت ✓": "Received ✓", "ما وصلت — حاولوا تاني": "Didn't go through — try again", "إلغاء الصورة": "Remove photo", "✕ إلغاء": "✕ Remove", "اكتبوا اسمكم أولاً 🤍": "Please write your name first 🤍", "دي معاينة بس — في النسخة الحقيقية الصور حتوصل لألبوم العروسين طوالي.": "This is just a preview — in the real version, photos go straight to the couple's album.", "ما قدرنا نرفع الصور. شيّكوا النت وحاولوا تاني.": "We couldn't upload the photos. Please check your connection and try again."};
+  var REV = {};
+  Object.keys(DICT).forEach(function (k) { if (!(DICT[k] in REV)) REV[DICT[k]] = k; });
+  var ATTRS = ["placeholder", "aria-label", "title", "alt", "content"];
+  var lang = "ar";
+  try { if (localStorage.getItem("awad-omnia-lang") === "en") lang = "en"; } catch (e) {}
+  window.__weddingLang = lang;
+
+  function norm(s) { return s.trim().replace(/\s+/g, " "); }
+
+  // Dynamic strings with numbers/names (photo album page); harmless elsewhere.
+  function dynamic(text, toEn) {
+    var m;
+    if (toEn) {
+      if ((m = text.match(/^ارفعوا (\d+) (?:صورة|صور)$/)))
+        return "Upload " + m[1] + (m[1] === "1" ? " photo" : " photos");
+      if ((m = text.match(/^شكراً يا (.+)، (\d+) (?:صورة وصلت|صور وصلت) لألبومنا 🤍$/)))
+        return "Thank you, " + m[1] + " — " + m[2] + (m[2] === "1" ? " photo has" : " photos have") + " reached our album 🤍";
+      if ((m = text.match(/^وصلت (\d+) صورة، والباقي ما وصل\. شيّكوا النت وحاولوا تاني\.$/)))
+        return m[1] + (m[1] === "1" ? " photo" : " photos") + " went through, but the rest didn't. Please check your connection and try again.";
+    } else {
+      if ((m = text.match(/^Upload (\d+) photos?$/)))
+        return "ارفعوا " + m[1] + (m[1] === "1" ? " صورة" : " صور");
+      if ((m = text.match(/^Thank you, (.+) — (\d+) photos? (?:has|have) reached our album 🤍$/)))
+        return "شكراً يا " + m[1] + "، " + m[2] + (m[2] === "1" ? " صورة وصلت" : " صور وصلت") + " لألبومنا 🤍";
+      if ((m = text.match(/^(\d+) photos? went through, but the rest didn't\. Please check your connection and try again\.$/)))
+        return "وصلت " + m[1] + " صورة، والباقي ما وصل. شيّكوا النت وحاولوا تاني.";
+    }
+    return null;
+  }
+
+  function translateValue(value) {
+    if (!value) return value;
+    var key = norm(value);
+    var table = lang === "en" ? DICT : REV;
+    var out = table[key];
+    if (out == null) out = dynamic(key, lang === "en");
+    if (out == null) return value;
+    var lead = value.match(/^\s*/)[0], trail = value.match(/\s*$/)[0];
+    return lead + out + trail;
+  }
+
+  function translateNode(node) {
+    if (node.nodeType === 3) {
+      var v = translateValue(node.nodeValue);
+      if (v !== node.nodeValue) node.nodeValue = v;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    if (node.id === "lang-toggle" || node.tagName === "SCRIPT" || node.tagName === "STYLE") return;
+    ATTRS.forEach(function (a) {
+      if (node.hasAttribute && node.hasAttribute(a)) {
+        var cur = node.getAttribute(a), next = translateValue(cur);
+        if (next !== cur) node.setAttribute(a, next);
+      }
+    });
+    for (var i = 0; i < node.childNodes.length; i++) translateNode(node.childNodes[i]);
+  }
+
+  var calLink = document.querySelector('a[href*="calendar.google.com"]');
+  var calOrig = calLink ? calLink.getAttribute("href") : null;
+  function applyCalendarLink() {
+    if (!calLink) return;
+    if (lang === "en") {
+      calLink.setAttribute("href",
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + encodeURIComponent("Awad & Omnia's Wedding") +
+        "&dates=20270314T120000Z/20270314T170000Z" +
+        "&details=" + encodeURIComponent("Your presence is our joy and honour\nLocation: https://maps.app.goo.gl/b2STfkx9D3U9h1VR9?g_st=aw") +
+        "&location=" + encodeURIComponent("WHITE PLAZA — Maadi, Egypt") +
+        "&ctz=Africa/Cairo");
+    } else if (calOrig) {
+      calLink.setAttribute("href", calOrig);
+    }
+  }
+
+  var toggle = document.getElementById("lang-toggle");
+  function apply() {
+    window.__weddingLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    translateNode(document.head);
+    translateNode(document.body);
+    applyCalendarLink();
+    if (toggle) {
+      toggle.textContent = lang === "en" ? "عربي" : "EN";
+      toggle.setAttribute("aria-label", lang === "en" ? "التبديل إلى العربية" : "Switch to English");
+    }
+    try { localStorage.setItem("awad-omnia-lang", lang); } catch (e) {}
+  }
+
+  if (toggle) toggle.addEventListener("click", function () {
+    lang = lang === "en" ? "ar" : "en";
+    apply();
+  });
+
+  // Translate strings the page's own scripts set later (story toggle, form
+  // status messages, knock label, countdown note, upload states...).
+  var observer = new MutationObserver(function (mutations) {
+    mutations.forEach(function (mu) {
+      if (mu.type === "characterData") translateNode(mu.target);
+      else if (mu.type === "attributes") translateNode(mu.target);
+      else mu.addedNodes.forEach(translateNode);
+    });
+  });
+  observer.observe(document.documentElement, {
+    subtree: true, childList: true, characterData: true,
+    attributes: true, attributeFilter: ATTRS
+  });
+
+  apply();
+})();
 </script>
 </body>
 </html>
